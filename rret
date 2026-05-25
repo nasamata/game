@@ -1,0 +1,387 @@
+import { useState } from 'react';
+
+export default function ConflictResolutionGame() {
+  const levels = [
+    {
+      name: '🌱 Новичок дружбы',
+      scenes: [
+        {
+          title: 'Ситуация 1',
+          character: '👧👦',
+          text: 'Маша и Петя одновременно захотели играть одной игрушкой.',
+          options: [
+            {
+              text: 'Начать кричать друг на друга',
+              correct: false,
+              feedback: 'Крик делает конфликт сильнее.'
+            },
+            {
+              text: 'Договориться играть по очереди',
+              correct: true,
+              feedback: 'Отлично! Договор помогает сохранить дружбу.'
+            },
+            {
+              text: 'Обидеться и уйти',
+              correct: false,
+              feedback: 'Лучше спокойно поговорить.'
+            }
+          ]
+        },
+        {
+          title: 'Ситуация 2',
+          character: '🧒',
+          text: 'На перемене кто-то случайно толкнул Ваню.',
+          options: [
+            {
+              text: 'Толкнуть в ответ',
+              correct: false,
+              feedback: 'Ответная агрессия усиливает конфликт.'
+            },
+            {
+              text: 'Спокойно спросить, случайно ли это произошло',
+              correct: true,
+              feedback: 'Правильно! Спокойный разговор помогает понять друг друга.'
+            },
+            {
+              text: 'Начать громко жаловаться',
+              correct: false,
+              feedback: 'Сначала лучше поговорить спокойно.'
+            }
+          ]
+        },
+        {
+          title: 'Ситуация 3',
+          character: '🧑‍🤝‍🧑',
+          text: 'Два друга не могут решить, во что играть.',
+          options: [
+            {
+              text: 'Каждый играет отдельно и сердится',
+              correct: false,
+              feedback: 'Так друзья могут поссориться.'
+            },
+            {
+              text: 'Играть по очереди в разные игры',
+              correct: true,
+              feedback: 'Отличное решение! Компромисс помогает дружить.'
+            },
+            {
+              text: 'Сказать: «Будет только по-моему!»',
+              correct: false,
+              feedback: 'Нужно учитывать мнение других.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: '🌟 Мастер общения',
+      scenes: [
+        {
+          title: 'Ситуация 4',
+          character: '🎨👧',
+          text: 'Кто-то случайно испачкал рисунок Ани.',
+          options: [
+            {
+              text: 'Закричать',
+              correct: false,
+              feedback: 'Крик не помогает решить проблему.'
+            },
+            {
+              text: 'Спокойно рассказать о своих чувствах',
+              correct: true,
+              feedback: 'Молодец! Спокойный разговор помогает.'
+            },
+            {
+              text: 'Перестать дружить',
+              correct: false,
+              feedback: 'Лучше сначала обсудить проблему.'
+            }
+          ]
+        },
+        {
+          title: 'Ситуация 5',
+          character: '⚽👦',
+          text: 'Дети спорят, кто забил гол.',
+          options: [
+            {
+              text: 'Кричать друг на друга',
+              correct: false,
+              feedback: 'Крик только усиливает спор.'
+            },
+            {
+              text: 'Спокойно обсудить правила игры',
+              correct: true,
+              feedback: 'Верно! Правила помогают избежать ссор.'
+            },
+            {
+              text: 'Уйти и хлопнуть дверью',
+              correct: false,
+              feedback: 'Лучше попробовать договориться.'
+            }
+          ]
+        },
+        {
+          title: 'Ситуация 6',
+          character: '📚👧👦',
+          text: 'Два ученика одновременно взяли одну книгу.',
+          options: [
+            {
+              text: 'Тянуть книгу каждый к себе',
+              correct: false,
+              feedback: 'Так книга может порваться.'
+            },
+            {
+              text: 'Предложить читать по очереди',
+              correct: true,
+              feedback: 'Отличная идея! Нужно уметь делиться.'
+            },
+            {
+              text: 'Спрятать книгу',
+              correct: false,
+              feedback: 'Прятать вещи — плохое решение.'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: '🏆 Герой дружбы',
+      scenes: [
+        {
+          title: 'Ситуация 7',
+          character: '🎨🧒',
+          text: 'Одноклассник случайно взял чужие карандаши.',
+          options: [
+            {
+              text: 'Обозвать его',
+              correct: false,
+              feedback: 'Обзываться нельзя.'
+            },
+            {
+              text: 'Вежливо попросить вернуть карандаши',
+              correct: true,
+              feedback: 'Правильно! Вежливость помогает сохранить дружбу.'
+            },
+            {
+              text: 'Толкнуть его',
+              correct: false,
+              feedback: 'Толкаться нельзя.'
+            }
+          ]
+        },
+        {
+          title: 'Ситуация 8',
+          character: '🧩👦👧',
+          text: 'Дети не могут поделить детали конструктора.',
+          options: [
+            {
+              text: 'Забрать все детали себе',
+              correct: false,
+              feedback: 'Так друзья могут поссориться.'
+            },
+            {
+              text: 'Разделить детали поровну',
+              correct: true,
+              feedback: 'Отлично! Делить честно — хороший поступок.'
+            },
+            {
+              text: 'Разрушить чужую постройку',
+              correct: false,
+              feedback: 'Это обидит других.'
+            }
+          ]
+        },
+        {
+          title: 'Ситуация 9',
+          character: '🏫🤝',
+          text: 'Новый ученик стесняется познакомиться с классом.',
+          options: [
+            {
+              text: 'Не обращать на него внимания',
+              correct: false,
+              feedback: 'Так человеку будет грустно.'
+            },
+            {
+              text: 'Познакомиться и пригласить играть',
+              correct: true,
+              feedback: 'Замечательно! Дружелюбие помогает всем.'
+            },
+            {
+              text: 'Смеяться над ним',
+              correct: false,
+              feedback: 'Смеяться над другими нельзя.'
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  const [currentLevel, setCurrentLevel] = useState(0);
+  const [currentScene, setCurrentScene] = useState(0);
+  const [score, setScore] = useState(0);
+  const [answered, setAnswered] = useState(false);
+  const [message, setMessage] = useState('');
+  const [gameFinished, setGameFinished] = useState(false);
+
+  const scenes = levels[currentLevel].scenes;
+  const scene = scenes[currentScene];
+
+  const handleAnswer = (option) => {
+    if (answered) return;
+
+    setAnswered(true);
+    setMessage(option.feedback);
+
+    if (option.correct) {
+      setScore((prev) => prev + 1);
+    }
+  };
+
+  const nextScene = () => {
+    if (currentScene < scenes.length - 1) {
+      setCurrentScene((prev) => prev + 1);
+    } else if (currentLevel < levels.length - 1) {
+      setCurrentLevel((prev) => prev + 1);
+      setCurrentScene(0);
+    } else {
+      setGameFinished(true);
+    }
+
+    setAnswered(false);
+    setMessage('');
+  };
+
+  const restartGame = () => {
+    setCurrentLevel(0);
+    setCurrentScene(0);
+    setScore(0);
+    setAnswered(false);
+    setMessage('');
+    setGameFinished(false);
+  };
+
+  if (gameFinished) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-yellow-100 to-green-100 flex items-center justify-center p-6">
+        <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl text-center">
+          <div className="text-8xl mb-4">🏆✨🎉</div>
+
+          <h1 className="text-5xl font-bold text-green-600 mb-4">
+            Поздравляем!
+          </h1>
+
+          <p className="text-2xl mb-4">
+            Ты успешно прошёл игру и набрал {score} баллов!
+      </p>
+
+          <p className="text-lg text-gray-700 mb-8">
+            Теперь ты умеешь решать конфликты мирно,
+            уважать других и договариваться без ссор.
+            Ты настоящий герой дружбы! 🤝
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div className="bg-blue-100 rounded-2xl p-4">
+              <div className="text-4xl mb-2">🗣️</div>
+              <div className="font-semibold">Говори спокойно</div>
+            </div>
+
+            <div className="bg-pink-100 rounded-2xl p-4">
+              <div className="text-4xl mb-2">💛</div>
+              <div className="font-semibold">Уважай других</div>
+            </div>
+
+            <div className="bg-green-100 rounded-2xl p-4">
+              <div className="text-4xl mb-2">🤝</div>
+              <div className="font-semibold">Умей договариваться</div>
+            </div>
+          </div>
+
+          <button
+            onClick={restartGame}
+            className="bg-green-500 hover:bg-green-600 text-white text-xl px-8 py-4 rounded-2xl shadow-lg transition-all"
+          >
+            Играть снова
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-pink-100 to-yellow-100 flex items-center justify-center p-6">
+      <div className="bg-white rounded-3xl shadow-2xl p-8 max-w-2xl w-full">
+        <div className="flex justify-between items-center mb-6 gap-4">
+          <h1 className="text-3xl font-bold text-blue-600">
+            🌟 Учимся решать конфликты
+          </h1>
+
+          <div className="bg-yellow-200 px-4 py-2 rounded-xl font-bold">
+            Баллы: {score}
+          </div>
+        </div>
+
+        <div className="text-lg font-semibold text-purple-600 mb-2">
+          {levels[currentLevel].name}
+        </div>
+
+        <div className="text-sm text-gray-500 mb-4">
+          Задание {currentScene + 1} из {scenes.length}
+        </div>
+
+        <div className="bg-blue-50 rounded-2xl p-6 mb-6 text-center">
+          <div className="text-8xl mb-4 animate-bounce">
+            {scene.character}
+          </div>
+
+          <h2 className="text-2xl font-bold text-blue-700 mb-3">
+            {scene.title}
+          </h2>
+
+          <p className="text-xl text-gray-700 leading-relaxed">
+            {scene.text}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {scene.options.map((option, index) => (
+            <button
+              key={index}
+              disabled={answered}
+              onClick={() => handleAnswer(option)}
+              className={`w-full text-left p-4 rounded-2xl border-2 text-lg shadow-md transition-all ${
+                answered
+                  ? option.correct
+                    ? 'bg-green-100 border-green-400'
+                    : 'bg-gray-100 border-gray-200'
+                  : 'bg-white border-blue-200 hover:bg-blue-50 hover:scale-[1.02]'
+              }`}
+            >
+              {option.text}
+            </button>
+          ))}
+        </div>
+
+        {message && (
+          <div className="mt-6 bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-xl text-lg">
+            {message}
+          </div>
+        )}
+
+        {answered && (
+          <div className="mt-6 flex justify-end">
+            <button
+              onClick={nextScene}
+              className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-2xl text-lg shadow-lg"
+            >
+              {currentScene === scenes.length - 1 && currentLevel === levels.length - 1
+                ? 'Завершить игру'
+                : 'Следующее задание'}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
